@@ -1,0 +1,4 @@
+- 🔧 Run `just test` (if a `justfile` exists and contains a `test` recipe)
+- 🔧 Run `make test` (if a `Makefile` exists and contains a `test` recipe)
+- 🔧 Run `composer test` (if a `composer.json` exists and contains a `test` script)
+- When running one specific test method for a specific test class, use: `<phpunit> --filter <test_method> <test_file>`

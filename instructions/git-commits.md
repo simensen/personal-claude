@@ -1,0 +1,28 @@
+- 🔧 Run `just precommit` (if a `justfile` exists and contains a `precommit` recipe)
+- 🔧 Run `make precommit` (if a `Makefile` exists and contains a `precommit` recipe)
+- 📦 Stage individually using `git add <file1> <file2> ...`
+  - Only stage changes that you remember editing yourself.
+  - Avoid commands like `git add .` and `git add -A` and `git commit -am` which stage all changes
+- Use single quotes around file names containing `$` characters
+  - Example: `git add 'app/routes/_protected.foo.$bar.tsx'`
+- 🐛 If the user's prompt was a compiler or linter error, create a `fixup!` commit message.
+- Otherwise:
+- Commit messages should:
+  - Start with a title for the first line that should:
+    - Start with a present-tense verb (Fix, Add, Implement, etc.)
+    - Not include adjectives that sound like praise (comprehensive, best practices, essential)
+    - Be concise (60-120 characters)
+    - Be a single line
+    - Sound like the title of the issue we resolved, and not include the implementation details we learned during implementation
+    - End with a period.
+  - Optional additional content should:
+    - Start after a blank line following the title (`<title>\n\n<description>`)
+    - Describe the intent of the original prompt
+      - Be concise (5-6 sentences at most)
+      - Skip if the description of intent is less than 3x the number of characters in the title
+    - Highlight any important details that cannot be gleaned from the title or the description of intent
+- Echo exactly this: Ready to commit: `git commit --message "<message>"`
+- Confirm with the user, and then run the exact same command
+- If pre-commit hooks fail, then there are now local changes
+  - `git add` those changes and try again
+  - Never use `git commit --no-verify`
